@@ -1,24 +1,38 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
 
 function App() {
+
+   const [message, setMessage] = useState("");
+
+
+const HandleSubmit =(e)=>{
+  e.preventDefault();
+  
+  if(e.target[0].value === "user" && e.target[1].value === "password"){
+  setMessage("Welcome, user!");
+  }else{
+    setMessage("Invalid username or password");
+  }
+}
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+   <div className='Form'>
+     <h1>Login Page</h1>
+    <form onSubmit={HandleSubmit}>
+      <div>
+         <label>Username:</label>
+     <input type ="text" placeholder ='username' required />
+      </div>
+    <div>
+       <label>Password:</label>
+     <input type ="password" placeholder ='password' required />
     </div>
+    
+     <button type="submit">Submit</button>
+
+       {message && <p className="message">{message}</p>}
+    </form>
+   </div>
   );
 }
 
